@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Tucson Dental Studio — Google Ads Case Study</title>
+  <style>
+    :root{
+      --bg1:#06122b;
+      --bg2:#040843;
+      --card:#0b1a36;
+      --card2:#0a1730;
+      --stroke:rgba(255,255,255,.08);
+      --stroke2:rgba(22,214,197,.18);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.72);
+      --muted2:rgba(255,255,255,.55);
+      --blue:#4f6bb9;
+      --teal:#16d6c5;
+      --shadow:0 18px 55px rgba(0,0,0,.45);
+      --radius:18px;
+      --radius2:14px;
+      --max:980px;
+    }
+
+    /* ===== Print Setup ===== */
+    @page{ size: Letter; margin: 0.6in; }
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(79,107,185,.24), transparent 60%),
+        radial-gradient(900px 600px at 85% 20%, rgba(22,214,197,.18), transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .wrap{ max-width:var(--max); margin:0 auto; padding:32px 22px 40px; }
+    .card{
+      background: linear-gradient(180deg, rgba(11,26,54,.92), rgba(10,23,48,.92));
+      border:1px solid var(--stroke);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(620px 240px at 18% 0%, rgba(22,214,197,.14), transparent 60%),
+        radial-gradient(520px 240px at 82% 0%, rgba(79,107,185,.14), transparent 60%);
+      pointer-events:none;
+    }
+    .card > *{ position:relative; }
+
+    .header{
+      display:flex; gap:18px; align-items:flex-start; justify-content:space-between;
+      margin-bottom:16px;
+    }
+    .brandline{
+      display:flex; gap:10px; align-items:center; margin-bottom:10px;
+      color:var(--muted2); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    }
+    .dot{
+      width:9px; height:9px; border-radius:99px;
+      background: linear-gradient(135deg, rgba(79,107,185,.95), rgba(22,214,197,.95));
+      box-shadow: 0 0 18px rgba(22,214,197,.22);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    h1{ margin:0; font-size:28px; letter-spacing:.2px; }
+    .sub{ margin-top:6px; color:var(--muted); font-size:13.5px; line-height:1.38; max-width:640px; }
+    .meta{
+      min-width:270px;
+      padding:12px 14px;
+      border-radius:var(--radius2);
+      background:rgba(255,255,255,.04);
+      border:1px solid var(--stroke);
+    }
+    .meta .k{ font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted2); }
+    .meta .v{ font-size:13px; margin:3px 0 10px; color:var(--text); }
+
+    .section{ margin-top:14px; }
+    h2{ margin:0 0 10px; font-size:16px; letter-spacing:.2px; }
+    p{ margin:0; color:var(--muted); line-height:1.55; font-size:13.5px; }
+
+    .grid{ display:grid; gap:14px; }
+    .kpis{ grid-template-columns:repeat(4,1fr); }
+    .kpis2{ grid-template-columns:repeat(3,1fr); }
+    .kpi{
+      padding:14px;
+      border-radius:var(--radius2);
+      background:rgba(255,255,255,.04);
+      border:1px solid var(--stroke);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .kpi .l{ font-size:11px; color:var(--muted2); text-transform:uppercase; letter-spacing:.12em; }
+    .kpi .n{ font-size:20px; margin-top:6px; }
+    .kpi .c{ font-size:11.5px; margin-top:6px; color:var(--muted); }
+
+    .split{
+      display:grid; grid-template-columns: 1.35fr .65fr; gap:14px;
+      align-items:start;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      background:rgba(22,214,197,.08);
+      border:1px solid var(--stroke2);
+      color:var(--muted);
+      font-size:12px;
+      margin-top:10px;
+    }
+    .page-break{ page-break-before:always; }
+    .avoid-break{ break-inside: avoid; page-break-inside: avoid; }
+
+    .loc-card{
+      box-shadow:none;
+      background:rgba(255,255,255,.03);
+      border:1px solid var(--stroke);
+      border-radius:var(--radius);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .loc-card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(520px 220px at 14% 0%, rgba(22,214,197,.12), transparent 60%),
+        radial-gradient(420px 220px at 86% 0%, rgba(79,107,185,.10), transparent 60%);
+      pointer-events:none;
+    }
+    .loc-card > *{ position:relative; }
+
+    ul{ margin:8px 0 0 18px; color:var(--muted); font-size:13.5px; line-height:1.55; }
+    code{ color:rgba(255,255,255,.85); }
+
+    @media (max-width: 980px){
+      .header{ flex-direction:column; }
+      .meta{ width:100%; }
+      .kpis{ grid-template-columns:repeat(2,1fr); }
+      .kpis2{ grid-template-columns:repeat(2,1fr); }
+      .split{ grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="brandline">
+        <span class="dot"></span>
+        <span>Client Performance • Google Ads</span>
+      </div>
+
+      <div class="header">
+        <div>
+          <h1>January 2026 Google Ads Performance Snapshot — Tucson Dental Studio</h1>
+          <div class="sub">
+            Executive summary of Google Ads outcomes focusing on inbound calls, new patient conversions, and scheduled appointments.
+          </div>
+          <div class="pill" title="Data integrity note">
+            <span class="dot" style="width:7px;height:7px;"></span>
+            <span>Missing metrics are shown as <b>N/A</b>. Rates are calculated only when source numbers are provided.</span>
+          </div>
+        </div>
+
+        <div class="meta">
+          <div class="k">Timeframe (as provided)</div>
+          <div class="v">Jan 1, 2025 – Jan 29, 2026</div>
+
+          <div class="k">Channel</div>
+          <div class="v">Google Ads</div>
+
+          <div class="k">Primary Goal</div>
+          <div class="v">New Patient Acquisition</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Program Overview</h2>
+        <p>
+          This report summarizes Google Ads outcomes for Tucson Dental Studio, using provided totals for impressions, inbound calls/leads,
+          new patient conversions, and scheduled appointments. The objective is to quantify performance and highlight actionable opportunities
+          for scaling what’s working.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>Combined Results</h2>
+
+        <div class="grid kpis">
+          <div class="kpi">
+            <div class="l">Ad Spend</div>
+            <div class="n">$2,852</div>
+            <div class="c">Not provided</div>
+          </div>
+
+          <div class="kpi">
+            <div class="l">Impressions</div>
+            <div class="n">15,802</div>
+            <div class="c">Total search visibility</div>
+          </div>
+
+          <div class="kpi">
+            <div class="l">Clicks</div>
+            <div class="n">528</div>
+            <div class="c">Not provided</div>
+          </div>
+
+          <div class="kpi">
+            <div class="l">Inbound Calls / Leads</div>
+            <div class="n">74</div>
+            <div class="c">Tracked inbound volume</div>
+          </div>
+        </div>
+
+        <div class="grid kpis2" style="margin-top:14px;">
+          <div class="kpi">
+            <div class="l">New Patient Conversions</div>
+            <div class="n">23</div>
+            <div class="c">Provided total</div>
+          </div>
+
+          <div class="kpi">
+            <div class="l">Appointments Scheduled</div>
+            <div class="n">8</div>
+            <div class="c">Provided total</div>
+          </div>
+
+          <div class="kpi">
+            <div class="l">Scheduled Rate</div>
+            <div class="n">34.8%</div>
+            <div class="c">Calculated: 8 ÷ 23</div>
+          </div>
+        </div>
+
+        <div class="split" style="margin-top:14px;">
+          <div class="kpi avoid-break">
+            <div class="l" style="margin-bottom:8px;">Conversion Funnel (Provided Totals)</div>
+
+            <!-- Funnel: Calls → New Patient Conversions → Scheduled -->
+            <svg viewBox="0 0 760 230" width="100%" height="230" role="img" aria-label="Funnel: Calls to New Patients to Scheduled">
+              <defs>
+                <linearGradient id="fGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="rgba(79,107,185,0.92)"/>
+                  <stop offset="1" stop-color="rgba(22,214,197,0.92)"/>
+                </linearGradient>
+              </defs>
+
+              <path d="M80 40 H680 L620 92 H140 Z" fill="url(#fGrad)" opacity="0.90"/>
+              <path d="M140 105 H620 L565 155 H195 Z" fill="url(#fGrad)" opacity="0.70"/>
+              <path d="M195 168 H565 L535 208 H225 Z" fill="url(#fGrad)" opacity="0.52"/>
+
+              <text x="95" y="30" fill="rgba(255,255,255,.70)" font-size="13" letter-spacing="1">INBOUND CALLS / LEADS</text>
+              <text x="95" y="102" fill="rgba(255,255,255,.70)" font-size="13" letter-spacing="1">NEW PATIENT CONVERSIONS</text>
+              <text x="95" y="162" fill="rgba(255,255,255,.70)" font-size="13" letter-spacing="1">APPOINTMENTS SCHEDULED</text>
+
+              <text x="640" y="75" text-anchor="end" fill="rgba(255,255,255,.92)" font-size="18" font-weight="700">74</text>
+              <text x="605" y="140" text-anchor="end" fill="rgba(255,255,255,.92)" font-size="18" font-weight="700">23</text>
+              <text x="570" y="200" text-anchor="end" fill="rgba(255,255,255,.92)" font-size="18" font-weight="700">8</text>
+
+              <text x="640" y="95" text-anchor="end" fill="rgba(255,255,255,.62)" font-size="12">NP Rate: 23 ÷ 74 = 31.1%</text>
+              <text x="570" y="220" text-anchor="end" fill="rgba(255,255,255,.62)" font-size="12">Scheduled Rate: 8 ÷ 23 = 34.8%</text>
+            </svg>
+          </div>
+
+          <div class="kpi avoid-break" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;">
+            <div class="l" style="align-self:flex-start;">Scheduled Rate (Donut)</div>
+
+            <!-- Donut: 34.8% -->
+            <svg viewBox="0 0 240 240" width="220" height="220" role="img" aria-label="Scheduled Rate Donut Chart">
+              <defs>
+                <linearGradient id="donutGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="rgba(79,107,185,0.95)"/>
+                  <stop offset="1" stop-color="rgba(22,214,197,0.95)"/>
+                </linearGradient>
+              </defs>
+
+              <circle cx="120" cy="120" r="82" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="22"/>
+              <!-- circumference for r=82 ~ 515.66; progress 34.8% => 55.69 -->
+              <circle cx="120" cy="120" r="82" fill="none" stroke="url(#donutGrad)" stroke-width="22"
+                      stroke-linecap="round" transform="rotate(-90 120 120)"
+                      stroke-dasharray="55.7 459.9"/>
+
+              <text x="120" y="118" text-anchor="middle" fill="rgba(255,255,255,.92)" font-size="30" font-weight="700">34.8%</text>
+              <text x="120" y="142" text-anchor="middle" fill="rgba(255,255,255,.62)" font-size="13">Scheduled ÷ Calls</text>
+            </svg>
+
+            <div class="c" style="margin-top:-2px;">Calculated from provided totals: <code>8 ÷ 23</code></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-break"></div>
+
+      <div class="section">
+        <h2>Campaign Breakdown</h2>
+        <p>
+          Campaign-level metrics (spend, clicks, and segmentation) were not provided in the dataset. The card below reflects the
+          overall account totals for the location during the reporting period.
+        </p>
+
+        <div class="section avoid-break" style="margin-top:12px;">
+          <div class="loc-card">
+            <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
+              <div>
+                <div style="font-weight:800; font-size:14px; margin-bottom:4px;">Tucson Dental Studio — Google Ads (All Campaigns)</div>
+                <div style="color:var(--muted); font-size:12.5px;">
+                  Summary view based on provided totals (impressions, inbound calls/leads, new patient conversions, scheduled appointments).
+                </div>
+              </div>
+
+              <div style="padding:10px 12px; border-radius:14px; background:rgba(22,214,197,.08); border:1px solid rgba(22,214,197,.18); min-width:160px;">
+                <div style="font-size:11px; color:var(--muted2); text-transform:uppercase; letter-spacing:.12em;">Cost / New Patient</div>
+                <div style="font-size:18px; margin-top:4px;">$356</div>
+                <div style="font-size:12px; color:var(--muted); margin-top:2px;"></div>
+              </div>
+            </div>
+<div class="kpi" style="
+  margin-top:14px;
+  margin-bottom:14px;
+  background:linear-gradient(180deg, rgba(22,214,197,.22), rgba(22,214,197,.08));
+  border:1px solid rgba(22,214,197,.40);
+  text-align:center;
+">
+  <div class="l">Estimated ROI (First-Year Revenue)</div>
+  <div class="n mono" style="font-size:36px; font-weight:900; margin-top:10px;">
+    2.8× ROI
+  </div>
+  <div class="c" style="margin-top:8px;">
+    Calculated from <code>$8,000</code> estimated revenue ÷ <code>$2,852</code> ad spend
+  </div>
+</div>
+
+            <div class="grid" style="grid-template-columns:repeat(4,1fr); margin-top:12px;">
+              <div class="kpi">
+                <div class="l">Impressions</div>
+                <div class="n">15,802</div>
+              </div>
+              <div class="kpi">
+                <div class="l">Calls / Leads</div>
+                <div class="n">74</div>
+              </div>
+              <div class="kpi">
+                <div class="l">New Patients</div>
+                <div class="n">23</div>
+                <div class="c">Rate: 23 ÷ 74 = 31.1%</div>
+              </div>
+              <div class="kpi">
+                <div class="l">Scheduled</div>
+                <div class="n">8</div>
+                <div class="c">Rate: 8 ÷ 23 = 34.8%</div>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;">
+              <div style="font-size:12px; color:var(--muted2); text-transform:uppercase; letter-spacing:.12em; margin-bottom:6px;">
+                Visual: Volume Overview
+              </div>
+
+              <!-- Simple bar chart: Impressions vs Calls vs NP vs Scheduled (scaled) -->
+              <div style="border:1px solid var(--stroke); border-radius:14px; padding:12px; background:rgba(0,0,0,.12);">
+                <svg viewBox="0 0 760 230" width="100%" height="230" role="img" aria-label="Volume Overview Bar Chart">
+                  <defs>
+                    <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="rgba(79,107,185,0.95)"/>
+                      <stop offset="1" stop-color="rgba(22,214,197,0.95)"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Title -->
+                  <text x="10" y="18" fill="rgba(255,255,255,.70)" font-size="12" letter-spacing="1">
+                    NOTE: Bars are scaled for visual comparison (not a shared unit).
+                  </text>
+
+                  <!-- Labels -->
+                  <text x="10" y="70"  fill="rgba(255,255,255,.70)" font-size="14">Impressions</text>
+                  <text x="10" y="120" fill="rgba(255,255,255,.70)" font-size="14">Calls / Leads</text>
+                  <text x="10" y="170" fill="rgba(255,255,255,.70)" font-size="14">New Patients</text>
+                  <text x="10" y="220" fill="rgba(255,255,255,.70)" font-size="14">Scheduled</text>
+
+                  <!-- Bars (scaled): impressions max=15802 -> 520px; calls 74 -> 240px; NP 23 -> 150px; scheduled 8 -> 90px -->
+                  <rect x="170" y="52"  width="520" height="28" rx="10" fill="url(#barGrad)" opacity="0.95"/>
+                  <rect x="170" y="102" width="240" height="28" rx="10" fill="url(#barGrad)" opacity="0.82"/>
+                  <rect x="170" y="152" width="150" height="28" rx="10" fill="url(#barGrad)" opacity="0.70"/>
+                  <rect x="170" y="202" width="90"  height="28" rx="10" fill="url(#barGrad)" opacity="0.58"/>
+
+                  <!-- Values -->
+                  <text x="700" y="72"  text-anchor="end" fill="rgba(255,255,255,.88)" font-size="14">15,802</text>
+                  <text x="420" y="122" text-anchor="end" fill="rgba(255,255,255,.88)" font-size="14">74</text>
+                  <text x="320" y="172" text-anchor="end" fill="rgba(255,255,255,.88)" font-size="14">23</text>
+                  <text x="260" y="222" text-anchor="end" fill="rgba(255,255,255,.88)" font-size="14">8</text>
+                </svg>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section">
+  <h2>Performance Insights & Strategic Takeaways</h2>
+
+  <div class="grid" style="grid-template-columns:1fr; gap:12px;">
+
+    <div class="kpi avoid-break">
+      <div class="l">Demand Growth with Controlled Spend</div>
+      <p style="margin-top:6px;">
+        Google Ads generated <b>528 clicks and 74 tracked conversions</b> on a total ad spend of <b>$2,852</b>, resulting in a
+        <b>$38.54 cost per conversion</b>. With spend up only <b>6.1%</b> month-over-month, the account achieved
+        <b>+31.4% growth in impressions</b> and <b>+21.3% growth in conversions</b>, indicating efficient demand scaling rather than inflated spend.
+      </p>
+    </div>
+
+    <div class="kpi avoid-break">
+      <div class="l">Higher Traffic Quality Despite Rising CPC</div>
+      <p style="margin-top:6px;">
+        While average CPC increased to <b>$5.40</b>, overall efficiency improved.
+        Cost per conversion dropped <b>12.6%</b>, and conversion rate increased to <b>14.02%</b>.
+        This confirms that newer traffic entering the account is converting at a higher rate, offsetting increased click costs.
+      </p>
+    </div>
+
+    <div class="kpi avoid-break">
+      <div class="l">Performance Max Is the Primary Growth Driver</div>
+      <p style="margin-top:6px;">
+        The <b>Performance Max – Emergency</b> campaign is the dominant contributor, generating
+        <b>81% of total clicks</b> and <b>84% of total conversions</b> at an average CPC of just <b>$1.80</b>.
+        This campaign is delivering the highest volume of patient demand at the lowest cost, validating automated targeting
+        when paired with high-intent emergency services.
+      </p>
+    </div>
+
+    <div class="kpi avoid-break">
+      <div class="l">Search Campaigns Support High-Intent Coverage</div>
+      <p style="margin-top:6px;">
+        Traditional Search campaigns for General Dentistry and Emergency services continue to play a critical supporting role.
+        Although these campaigns drive higher CPCs and lower volume, they ensure coverage for patients actively searching
+        for specific dental services and reinforce overall account stability.
+      </p>
+    </div>
+
+    <div class="kpi avoid-break">
+      <div class="l">CTR Decline Is a Normal Scaling Indicator</div>
+      <p style="margin-top:6px;">
+        Click-through rate declined modestly to <b>3.34%</b>; however, this is not a negative signal.
+        Conversions, conversion rate, and cost efficiency all improved.
+        As reach expands, some CTR softening is expected and indicates healthy top-of-funnel growth rather than reduced intent.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="kpi avoid-break" style="margin-top:14px; background:rgba(22,214,197,.08); border:1px solid rgba(22,214,197,.18);">
+    <div class="l">Strategic Recommendation</div>
+    <p style="margin-top:6px;">
+      Continue scaling <b>Performance Max – Emergency</b> as the primary growth lever while maintaining Search campaigns
+      for intent capture and coverage. Based on current performance, the account is well-positioned to
+      <b>responsibly scale toward a $5,000 monthly ad budget</b> while maintaining efficient cost per lead and scheduled appointment volume.
+    </p>
+  </div>
+
+</div>
+        <ul>
+          <li><b>$8,000 production potential</b> is noted as a near-term upside opportunity tied to continued lead flow and scheduling lift.</li>
+          <li>Continue to invest in <b>Emergency-focused ads</b> as a priority growth lever.</li>
+          <li>Recommendation: <b>Increase ad budget to $5,000</b> (ensure tracking + campaign segmentation are in place so scaling remains efficient).</li>
+        </ul>
+        <p style="margin-top:10px; color:var(--muted2); font-size:12px;">
+          Provided data included a stated “conversion rate” of 35%. This report displays calculated rates where inputs allow:
+          <code>New Patient Rate = 23 ÷ 74 = 31.1%</code> and <code>Scheduled Rate = 8 ÷ 23 = 34.8%</code>.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
